@@ -1,0 +1,23 @@
+name: Tech debt
+description: Track a maintainability or reliability improvement
+title: "chore: "
+labels: ["type: chore"]
+body:
+  - type: textarea
+    id: problem
+    attributes:
+      label: Current cost or risk
+    validations:
+      required: true
+  - type: textarea
+    id: proposal
+    attributes:
+      label: Proposed change and measurable outcome
+    validations:
+      required: true
+  - type: textarea
+    id: acceptance
+    attributes:
+      label: Acceptance criteria and test approach
+    validations:
+      required: true

@@ -1,0 +1,25 @@
+name: Feature
+description: Propose a user-visible feature
+title: "feat: "
+labels: ["type: feature"]
+body:
+  - type: textarea
+    id: outcome
+    attributes:
+      label: Outcome
+      description: What user or business outcome should this deliver?
+    validations:
+      required: true
+  - type: textarea
+    id: criteria
+    attributes:
+      label: Acceptance criteria (Given / When / Then)
+      placeholder: "Given ...\nWhen ...\nThen ..."
+    validations:
+      required: true
+  - type: textarea
+    id: risks
+    attributes:
+      label: Risks, NFRs, and rollback
+    validations:
+      required: true

@@ -1,0 +1,13 @@
+services:
+  api:
+    build:
+      context: .
+    environment:
+      NODE_ENV: development
+      HOST: 0.0.0.0
+      PORT: 3000
+      LOG_LEVEL: debug
+    ports:
+      - "3000:3000"
+    init: true
+    # Add local databases or queues here when the service requires them.
