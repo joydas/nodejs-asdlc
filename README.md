@@ -10,6 +10,8 @@ A Windows-friendly Node.js service starter with TypeScript, Fastify, structured 
 4. Run `npm run dev` and open `http://127.0.0.1:3000/health`.
 5. Run `npm run check` before opening a pull request.
 
+The service also provides `GET /version`, which returns the service package name and version as JSON.
+
 ## Scripts
 
 | Script                    | Purpose                                      |
