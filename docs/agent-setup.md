@@ -27,7 +27,7 @@ When opening this repository in Codex, the operator must accept the project trus
 
 ## Codex permission profile
 
-Current official docs list named permission profiles as beta and support extending `:workspace`. For this CLI (0.179.0), use the proposed user-level config at `C:\Users\joyof\.codex\config.toml`, after operator review. Do not combine `default_permissions` with legacy `sandbox_mode` or `sandbox_workspace_write` settings.
+Current official docs list named permission profiles as beta and support extending `:workspace`. For this CLI (0.179.0), the config path is `%USERPROFILE%\.codex\config.toml`. Domain allowlist profiles were tested and were not enforced under the native Windows elevated sandbox: npm failed with `ENOTFOUND` and the proxy never started. The adopted setup is `approval_policy = "on-request"` with network off; approve network commands (`npm install`, `gh`, `git push`) per command or run them in the operator's shell. Do not combine `default_permissions` with legacy `sandbox_mode` or `sandbox_workspace_write` settings.
 
 ```toml
 approval_policy = "on-request"
