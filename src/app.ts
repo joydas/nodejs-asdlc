@@ -1,7 +1,17 @@
 import Fastify from "fastify";
+import { readFileSync } from "node:fs";
+import { dirname, resolve } from "node:path";
+import { fileURLToPath } from "node:url";
 import type { Logger } from "pino";
 import type { AppConfig } from "./config/env.js";
 import { createLogger } from "./lib/logger.js";
+
+const packageMetadata = JSON.parse(
+  readFileSync(
+    resolve(dirname(fileURLToPath(import.meta.url)), "../package.json"),
+    "utf8",
+  ),
+) as { name: string; version: string };
 
 export interface AppOptions {
   config: AppConfig;
@@ -40,5 +50,9 @@ export function buildApp({
   app.get("/ready", (_request, reply) =>
     reply.status(200).send({ status: "ready" }),
   );
+  app.get("/version", () => ({
+    name: packageMetadata.name,
+    version: packageMetadata.version,
+  }));
   return app;
 }
