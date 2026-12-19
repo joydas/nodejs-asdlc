@@ -1,4 +1,5 @@
-FROM node:26.15-slim AS build
+# UNVERIFIED locally: Docker is not installed. Phase 5 CI is the planned verifier.
+FROM node:24-slim AS build
 WORKDIR /app
 COPY package*.json ./
 RUN npm ci
@@ -6,12 +7,12 @@ COPY tsconfig*.json ./
 COPY src ./src
 RUN npm run build
 
-FROM node:26.15-slim AS production-deps
+FROM node:24-slim AS production-deps
 WORKDIR /app
 COPY package*.json ./
 RUN npm ci --omit=dev && npm cache clean --force
 
-FROM node:26.15-slim AS runtime
+FROM node:24-slim AS runtime
 ENV NODE_ENV=production
 WORKDIR /app
 COPY --from=production-deps --chown=node:node /app/node_modules ./node_modules
