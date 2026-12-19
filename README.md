@@ -4,7 +4,7 @@ A Windows-friendly Node.js service starter with TypeScript, Fastify, structured 
 
 ## Quickstart
 
-1. Install Node.js `26.15.1` LTS and npm `11.x`.
+1. Install Node.js `24` LTS and npm `11.x`. Node 26 is also covered by the planned CI compatibility matrix.
 2. Copy `.env.example` to `.env` and adjust local values as needed.
 3. Run `npm ci`.
 4. Run `npm run dev` and open `http://127.0.0.1:3000/health`.
