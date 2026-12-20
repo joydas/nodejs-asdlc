@@ -24,7 +24,7 @@ The template needs a small, repeatable toolchain for a TypeScript HTTP service a
 | `husky`                                              | Cross-platform Git hook installation using Git's hook shell.                   |
 | `lint-staged`                                        | Restricts pre-commit formatting/linting to staged files.                       |
 | `@commitlint/cli`, `@commitlint/config-conventional` | Enforces Conventional Commit messages.                                         |
-| `release-please`                                     | Automates release PRs and changelog/version updates from Conventional Commits. |
+| `release-please`                                     | Not adopted; see ADR 0007.                                                     |
 
 ## Consequences
 

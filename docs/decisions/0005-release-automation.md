@@ -1,5 +1,6 @@
 # ADR 0005: Use release-please
 
+- Status: Superseded by ADR 0007
 - Status: Accepted
 - Date: 2026-12-18
 - Decision owners: Platform

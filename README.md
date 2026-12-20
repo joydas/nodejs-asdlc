@@ -14,18 +14,17 @@ The service also provides `GET /version`, which returns the service package name
 
 ## Scripts
 
-| Script                    | Purpose                                      |
-| ------------------------- | -------------------------------------------- |
-| `dev`                     | Run the TypeScript service with reload       |
-| `build`                   | Compile to `dist/`                           |
-| `start`                   | Run compiled production output               |
-| `lint` / `lint:fix`       | Check / fix ESLint findings                  |
-| `format` / `format:check` | Format / verify formatting                   |
-| `typecheck`               | Strict TypeScript check                      |
-| `test` / `test:watch`     | Run tests once / in watch mode               |
-| `test:coverage`           | Run V8 coverage with enforced thresholds     |
-| `check`                   | Single definition-of-done command            |
-| `release`                 | Open or update the release-please release PR |
+| Script                    | Purpose                                  |
+| ------------------------- | ---------------------------------------- |
+| `dev`                     | Run the TypeScript service with reload   |
+| `build`                   | Compile to `dist/`                       |
+| `start`                   | Run compiled production output           |
+| `lint` / `lint:fix`       | Check / fix ESLint findings              |
+| `format` / `format:check` | Format / verify formatting               |
+| `typecheck`               | Strict TypeScript check                  |
+| `test` / `test:watch`     | Run tests once / in watch mode           |
+| `test:coverage`           | Run V8 coverage with enforced thresholds |
+| `check`                   | Single definition-of-done command        |
 
 ## Architecture
 

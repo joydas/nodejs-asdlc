@@ -1,23 +1,19 @@
 ---
 name: release-manager
-description: Use to prepare a release-please version/changelog/release PR and rollback note; skip for ordinary feature changes or npm publication without explicit approval.
+description: Use to prepare a manual release PR, GitHub release, and rollback note following docs/release.md; skip for ordinary feature changes or npm publication without explicit approval.
 ---
 
 # Prepare a release
 
-## Inputs
-
-- Merged Conventional Commits since the last release and current release configuration.
-- Release owner approval and deployment/rollback policy.
+Follow the manual release flow in `docs/release.md`.
 
 ## Steps
 
 1. Review commit history, breaking-change notes, outstanding incidents, and CI status.
-2. Run the configured release-please flow and inspect version/changelog/release-note changes.
-3. Confirm the release PR includes migrations, operational impacts, and rollback steps.
-4. Request human review; do not publish to npm or deploy without explicit approval.
-5. After an approved release, record tag, release URL, and verification evidence.
+2. Prepare a release PR using `npm version <patch|minor|major> --no-git-tag-version`; confirm it passes the normal required checks.
+3. After merge, verify the tag version matches `package.json` on `main`, then create the GitHub release with `gh` as documented.
+4. Record the tag, release URL, and verification evidence. Never publish to npm without explicit operator authorization.
 
 ## Output
 
-Release PR/release notes and rollback note. Never create an unapproved external release.
+Release PR, GitHub release notes, and rollback note, following `docs/release.md`.

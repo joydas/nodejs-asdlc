@@ -17,4 +17,4 @@ Configure `ci-gate` and `pr-title` as required status checks in the main-protect
 
 ## Release automation
 
-The release workflow is deferred. GitHub documents that events caused by `GITHUB_TOKEN` generally do not trigger new workflow runs, with exceptions including `workflow_dispatch`, `repository_dispatch`, and approval-required pull request events for opened, synchronized, or reopened PRs. A release workflow that creates PRs with `GITHUB_TOKEN` therefore cannot rely on those PR events to automatically start the usual checks. [GitHub documentation: triggering a workflow](https://docs.github.com/en/actions/how-tos/write-workflows/choose-when-workflows-run/trigger-a-workflow).
+Releases are manual with `gh`; see [ADR 0007](decisions/0007-manual-releases.md) and the [manual release flow](release.md).
