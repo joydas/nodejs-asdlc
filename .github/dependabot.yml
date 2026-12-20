@@ -5,6 +5,16 @@ updates:
     schedule:
       interval: weekly
     open-pull-requests-limit: 5
+    ignore:
+      # Major ESLint releases need a manual typescript-eslint compatibility check.
+      - dependency-name: eslint
+        update-types: [version-update:semver-major]
+      # Keep the ESLint package and its config package on a manually checked major version.
+      - dependency-name: "@eslint/js"
+        update-types: [version-update:semver-major]
+      # Review major Pino releases for logging behavior and API changes before adoption.
+      - dependency-name: pino
+        update-types: [version-update:semver-major]
     groups:
       minor-and-patch:
         update-types:
@@ -25,6 +35,10 @@ updates:
     schedule:
       interval: weekly
     open-pull-requests-limit: 5
+    ignore:
+      # Major base-image updates require an explicit Node runtime compatibility review.
+      - dependency-name: node
+        update-types: [version-update:semver-major]
     groups:
       minor-and-patch:
         update-types:
