@@ -11,6 +11,7 @@ Reusable Windows-friendly Node.js HTTP service template. Default runtime is Node
 - Definition of done: `npm run check`
 - Build verification: `npm run build`
 - Tests: `npm test`; coverage: `npm run test:coverage`
+- Delivery metrics: `npm run metrics` (GitHub CLI; use `--fixtures <dir>` for offline fixtures)
 - Formatting: `npm run format`; verify with `npm run format:check`
 - Lint: `npm run lint`; autofix: `npm run lint:fix`
 

@@ -73,7 +73,7 @@ Repo skills are under `.agents/skills/<name>/SKILL.md` and follow the current `n
 | `adr-writer`        | `docs/decisions/NNNN-*.md`         | `$adr-writer Record the decision to retain Fastify with options and consequences.`                 | `$adr-writer Draft an ADR for the proposed runtime support matrix; leave Proposed for review.`     |
 | `dependency-update` | Upgrade PR risk note               | `$dependency-update Review the Fastify release notes and plan a safe upgrade.`                     | `$dependency-update Update the vulnerable dependency using npm, inspect the lockfile, run checks.` |
 | `release-manager`   | Release PR/notes and rollback note | `$release-manager Prepare the next release PR per docs/release.md and summarize breaking changes.` | `$release-manager Check release readiness and draft notes; do not publish or deploy.`              |
-| `status-report`     | `docs/status/YYYY-WW.md`           | `$status-report Prepare this week's RAG report from GitHub issues, PRs, and releases.`             | `$status-report Summarize delivery risks, throughput, blockers, and decisions for week 2026-W50.`  |
+| `status-report`     | `docs/status/YYYY-WW.md`           | `$status-report Run npm run metrics and prepare this week's report using the template.`            | `$status-report Summarize delivery risks, throughput, blockers, and decisions for week 2026-W50.`  |
 
 ## Custom agent definitions
 
