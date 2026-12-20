@@ -6,7 +6,12 @@ export default defineConfig({
     include: ["tests/**/*.test.ts"],
     coverage: {
       provider: "v8",
-      include: ["src/app.ts", "src/config/env.ts", "src/lib/logger.ts"],
+      include: [
+        "src/app.ts",
+        "src/config/env.ts",
+        "src/lib/logger.ts",
+        "scripts/metrics-lib.mjs",
+      ],
       exclude: ["src/server.ts"],
       thresholds: { lines: 80, branches: 80, functions: 80, statements: 80 },
     },
