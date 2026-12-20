@@ -27,35 +27,21 @@ When opening this repository in Codex, the operator must accept the project trus
 
 ## Codex permission profile
 
-Current official docs list named permission profiles as beta and support extending `:workspace`. For this CLI (0.179.0), use the proposed user-level config at `C:\Users\joyof\.codex\config.toml`, after operator review. Do not combine `default_permissions` with legacy `sandbox_mode` or `sandbox_workspace_write` settings.
+For this CLI (0.179.0), the config path is `%USERPROFILE%\.codex\config.toml`. Keep `approval_policy` at the top level, before any table.
 
 ```toml
 approval_policy = "on-request"
-default_permissions = "node-dev"
-
-[features]
-network_proxy = true
-
-[permissions.node-dev]
-description = "Workspace writes with npm and GitHub network allowlist."
-extends = ":workspace"
-
-[permissions.node-dev.network]
-enabled = true
-
-[permissions.node-dev.network.domains]
-"registry.npmjs.org" = "allow"
-"github.com" = "allow"
-"api.github.com" = "allow"
 ```
 
-The network proxy is required for the domain rules to constrain command networking. The allowlist supports npm installs and GitHub CLI/API calls; keeping the domain set narrow reduces reach. `on-request` may interrupt work that needs broader access, while `never` would remove useful human review. Keep approvals on request and prefer adding a specific host only when the task requires it. Hosted web, MCP, and app traffic use separate controls.
+### Network
+
+Network is off for agent commands. Approve `npm install`, `gh`, and `git push` per command or run them in the operator's shell. The allowlist profile was tested and not enforced under native Windows elevated sandbox (`npm ENOTFOUND`; proxy never started). MXC isolation is an untested alternative (UNVERIFIED).
 
 ### Working modes
 
-- **Plan-only / review:** select the built-in `:read-only` permission profile in `/permissions`; use the planner, reviewer, or security-reviewer role.
-- **Implement:** select the approved `node-dev` profile; use the implementer role on an approved short-lived branch.
-- Custom roles inherit the parent session's permission profile. The custom-agent TOML schema does not define a per-agent `sandbox_mode`; the docs explicitly say `sandbox_mode` and `approval_policy` in a custom agent file do not override parent configuration (lines 358-360). They also state that custom instructions to avoid edits do not create a separate read-only sandbox (lines 291-294). Therefore read-only is advisory only for planner, reviewer, and security reviewer; enforce restrictions through the parent session permission profile. See [Codex subagents docs](https://developers.openai.com/codex/subagents).
+- **Plan-only / review:** start Codex with `--sandbox read-only` (or select `:read-only` in `/permissions`); use the planner, reviewer, or security-reviewer role.
+- **Implement:** use the default workspace sandbox with `on-request` approvals and the implementer role on an approved short-lived branch.
+- Planner, reviewer, and security-reviewer roles are advisory. Enforcement comes from the session sandbox. See [Codex subagents docs](https://developers.openai.com/codex/subagents).
 
 ## Custom agents and role separation
 

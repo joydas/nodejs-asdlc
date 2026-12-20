@@ -14,6 +14,7 @@ Send SIGINT (Ctrl+C) or SIGTERM. The server closes Fastify and its connections b
 
 - Liveness: `GET /health` returns `200 {"status":"ok"}`.
 - Readiness: `GET /ready` returns `200 {"status":"ready"}` once listening.
+- Version: `GET /version` returns the service package name and version as JSON.
 - Logs are JSON with request IDs; do not log tokens, credentials, or personal data.
 
 ## Rollback
