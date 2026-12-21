@@ -6,7 +6,7 @@
 | 2   | **Implement `GET /version` in `src/app.ts`.** Read the root `package.json` once at startup using filesystem access and a path relative to `import.meta.url`. Keep path resolution valid from both `src/` and `dist/`; return only the package name and version. Do not use a JSON import or `npm_package_version`. | AC1, AC2, AC3       | 1          | M                 |
 | 3   | **Update endpoint documentation.** Update the README with the new endpoint and update any other document that lists service endpoints.                                                                                                                                                                             | AC1                 | 2          | S                 |
 | 3a  | **Verify locally.** Run the focused integration test, `npm run check`, and `npm run build`; start the built service with `node dist/server.js` and verify `GET /version` returns the specified response.                                                                                                           | AC1, AC2, AC3       | 2          | S                 |
-| 3b  | **Follow up with CI Docker verification (not blocking).** Have the CI Docker build verify that the runtime stage includes `package.json`, available to the service from `/app/dist`. Docker remains unverified locally.                                                                                            | AC3                 | 3a         | S; owner: Phase 5 |
+| 3b  | **Done.** CI `docker-build` verifies packaging and `GET /version` in the image (since PRs #1/#9).                                                                                                                                                                                                                  | AC3                 | 3a         | S; owner: Phase 5 |
 
 ## Sequence and estimates
 
@@ -16,7 +16,7 @@
 ## Risks
 
 - Path resolution must work from both `src/` and `dist/`.
-- Docker runtime packaging requires CI verification; Docker is unverified locally.
+- CI `docker-build` verifies packaging and `GET /version` in the image (since PRs #1/#9).
 - Version disclosure can aid fingerprinting. This is accepted for the template; real deployments may restrict access.
 
 ## Rollout and rollback
