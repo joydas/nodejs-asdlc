@@ -9,6 +9,7 @@ import {
   p85,
   reworkPrs,
   restoreTimes,
+  reviewRoundsSummary,
   insufficientData,
 } from "../../scripts/metrics-lib.mjs";
 
@@ -193,5 +194,34 @@ describe("delivery metric functions", () => {
   it("uses the insufficient-data threshold", () => {
     expect(insufficientData(4)).toBe("insufficient data (n=4)");
     expect(insufficientData(5)).toBeNull();
+  });
+
+  it("reports no review submissions when the total is zero", () => {
+    expect(reviewRoundsSummary([0, 0, 0])).toEqual({
+      median: "no review submissions recorded",
+      p85: "no review submissions recorded",
+      n: 3,
+    });
+  });
+
+  it("reports insufficient data for an empty review cohort", () => {
+    expect(reviewRoundsSummary([])).toEqual({
+      median: "insufficient data (n=0)",
+      p85: "insufficient data (n=0)",
+      n: 0,
+    });
+  });
+
+  it("summarizes review submissions and keeps the insufficient-data threshold", () => {
+    expect(reviewRoundsSummary([0, 2, 0, 0, 0])).toEqual({
+      median: "0.0",
+      p85: "2.0",
+      n: 5,
+    });
+    expect(reviewRoundsSummary([0, 1])).toEqual({
+      median: "insufficient data (n=2)",
+      p85: "insufficient data (n=2)",
+      n: 2,
+    });
   });
 });
