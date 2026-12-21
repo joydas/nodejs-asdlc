@@ -13,6 +13,7 @@ import {
   median,
   p85,
   reworkPrs,
+  reviewRoundsSummary,
   restoreTimes,
 } from "./metrics-lib.mjs";
 
@@ -174,7 +175,11 @@ addResult(
   agentPrs.length,
   percent,
 );
-addSummary(lines, "Agent review rounds", reviewRounds);
+const reviewSummary = reviewRoundsSummary(reviewRounds);
+lines.push(
+  `| Agent review rounds median | ${reviewSummary.median} | ${reviewSummary.n} |`,
+  `| Agent review rounds p85 | ${reviewSummary.p85} | ${reviewSummary.n} |`,
+);
 addResult(
   lines,
   "Agent rework within 7 days",

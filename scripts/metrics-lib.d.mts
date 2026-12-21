@@ -49,3 +49,8 @@ export function ciFirstPassRate(runs: WorkflowRun[]): {
   n: number;
 };
 export function insufficientData(n: number): string | null;
+export function reviewRoundsSummary(values: number[]): {
+  median: string;
+  p85: string;
+  n: number;
+};

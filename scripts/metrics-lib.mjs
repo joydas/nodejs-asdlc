@@ -141,3 +141,27 @@ export function ciFirstPassRate(runs) {
 export function insufficientData(n) {
   return n < 5 ? `insufficient data (n=${n})` : null;
 }
+
+/** @param {number[]} values */
+export function reviewRoundsSummary(values) {
+  if (values.length === 0) {
+    return {
+      median: insufficientData(0),
+      p85: insufficientData(0),
+      n: 0,
+    };
+  }
+  if (values.reduce((total, rounds) => total + rounds, 0) === 0) {
+    return {
+      median: "no review submissions recorded",
+      p85: "no review submissions recorded",
+      n: values.length,
+    };
+  }
+  const n = values.length;
+  return {
+    median: insufficientData(n) ?? median(values)?.toFixed(1) ?? "n/a",
+    p85: insufficientData(n) ?? p85(values)?.toFixed(1) ?? "n/a",
+    n,
+  };
+}

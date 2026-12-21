@@ -33,6 +33,12 @@ describe("metrics CLI fixture mode", () => {
       expect(result.status).toBe(0);
       expect(result.stdout).toContain("insufficient data (n=0)");
       expect(result.stdout).toContain("no incidents in range (n=0)");
+      expect(result.stdout).toContain(
+        "| Agent review rounds median | insufficient data (n=0) | 0 |",
+      );
+      expect(result.stdout).toContain(
+        "| Agent review rounds p85 | insufficient data (n=0) | 0 |",
+      );
       const now = new Date();
       const today = [
         now.getFullYear(),
