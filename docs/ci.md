@@ -11,6 +11,16 @@
 
 Configure `ci-gate` and `pr-title` as required status checks in the main-protection ruleset.
 
+## Portable main-branch ruleset
+
+`.github/rulesets/main-protection.json` is the portable, repository-independent ruleset configuration for protecting `main`. Apply it to a public repository with:
+
+```powershell
+gh api -X POST repos/OWNER/NAME/rulesets --input .github/rulesets/main-protection.json
+```
+
+Public repositories can use the ruleset on GitHub Free. Private repositories on GitHub Free cannot use rulesets; rely on CI and hooks as manual gates and see R-01 in [the RAID log](raid.md). The file is squash-only by design. It is intentionally stricter than the live template repository ruleset, which also allows merge and rebase and relies on repository settings for merge policy.
+
 ## Audit policy
 
 `npm audit --audit-level=high` runs as a separate CI job. A newly reported advisory should be triaged and addressed; do not bypass the failing check.
