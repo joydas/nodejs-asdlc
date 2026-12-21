@@ -12,6 +12,7 @@ export default defineConfig({
         "src/lib/logger.ts",
         "scripts/metrics-lib.mjs",
         "scripts/new-project-lib.mjs",
+        "scripts/new-project-copy.mjs",
       ],
       exclude: ["src/server.ts"],
       thresholds: { lines: 80, branches: 80, functions: 80, statements: 80 },

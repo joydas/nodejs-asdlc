@@ -16,6 +16,7 @@ import {
   classifyDestination,
   createCopyPlan,
   createRewritePlan,
+  isExcludedPath,
   validateGitHubOwner,
   validateProjectName,
   validateTemplateSource,
@@ -458,6 +459,11 @@ describe("destination and template source classification", () => {
 });
 
 describe("copy and rewrite plans", () => {
+  it("exports the same exclusion predicate used by the copy plan", () => {
+    expect(isExcludedPath("node_modules/child")).toBe(true);
+    expect(isExcludedPath("src/routes/status/index.ts")).toBe(false);
+  });
+
   const paths = [
     ".env",
     ".env.example",
