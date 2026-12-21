@@ -195,7 +195,7 @@ function normalizedRelative(relPath) {
   return relPath.replace(/\\/g, "/").replace(/^\.\//, "");
 }
 
-function isExcluded(relPath) {
+export function isExcludedPath(relPath) {
   const parts = relPath.split("/");
   const lower = relPath.toLowerCase();
   const lowerParts = parts.map((part) => part.toLowerCase());
@@ -226,7 +226,7 @@ export function createCopyPlan(relativePaths) {
     ...new Set(
       relativePaths
         .map(normalizedRelative)
-        .filter((relPath) => !isExcluded(relPath)),
+        .filter((relPath) => !isExcludedPath(relPath)),
     ),
   ].sort();
 }

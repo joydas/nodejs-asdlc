@@ -25,6 +25,7 @@ An operator can create a clean, locally initialized service project from the tem
 - Creating credentials, tokens, secrets, or environment values.
 - Installing dependencies as part of generation.
 - Deleting or cleaning up an operator-owned non-empty destination.
+- Preserving file modes, including executable bits.
 
 ## Inputs and validation
 
@@ -44,7 +45,7 @@ Copy the template checkout tree, preserving the agent layer (`AGENTS.md`, `.agen
 - The generator files `scripts/new-project*.mjs` and `scripts/new-project*.ps1`, plus their tests.
 - `docs/specs/version-endpoint*.md` and `docs/specs/project-generator*.md`.
 
-All other tracked and untracked template content is copied unless it matches one of these exclusions. In particular, preserve the agent layer and process docs. Copy `docs/raid.md` as a blank RAID template: retain its headings and table structure, remove project-specific entries/decisions/assumptions/issues/dependencies, and leave a short instruction that the generated project must record its own risks. This avoids transferring template-specific risks and identifiers while preserving the governance form.
+Only files tracked by Git in the template checkout are copied; the CLI obtains the list via `git ls-files -z` using `execFileSync` argument arrays (Task 4). In particular, preserve the agent layer and process docs. Copy `docs/raid.md` as a blank RAID template: retain its headings and table structure, remove project-specific entries/decisions/assumptions/issues/dependencies, and leave a short instruction that the generated project must record its own risks. This avoids transferring template-specific risks and identifiers while preserving the governance form.
 
 Keep ADRs `docs/decisions/0001-0007` in the generated project. They document applicable enduring choices about npm, Fastify, coverage, tooling, release handling, and Node runtime; stripping them would remove relevant project rationale. Rewrite template identity tokens in them while retaining the supersession history in ADRs 0005 and 0007.
 

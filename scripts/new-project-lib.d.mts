@@ -37,6 +37,7 @@ export function validateTemplateSource(
   templateRoot: string,
 ): Promise<ValidationResult>;
 export function createCopyPlan(relativePaths: string[]): string[];
+export function isExcludedPath(relativePath: string): boolean;
 export type RewriteEntry = {
   path: string;
   kind: "package-json" | "package-lock" | "text";
