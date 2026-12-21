@@ -4,10 +4,17 @@ The entries below are pre-filled from project history. Update status, owner, and
 
 ## Risks
 
-| ID   | Description                                                                                    | Owner    | Impact | Likelihood | Mitigation/next step                                                                   | Status | Date       |
-| ---- | ---------------------------------------------------------------------------------------------- | -------- | ------ | ---------- | -------------------------------------------------------------------------------------- | ------ | ---------- |
-| R-01 | Free-plan private repositories lack enforceable rulesets. _(Pre-filled from project history.)_ | Operator | High   | Medium     | Verify plan constraints; use documented manual gates where enforcement is unavailable. | Open   | 2026-12-20 |
-| R-02 | ESLint 9 is unsupported; major upgrade is pending. _(Pre-filled from project history.)_        | Platform | Medium | Medium     | Track the major upgrade and verify lint/config compatibility before changing versions. | Open   | 2026-12-20 |
+| ID   | Description                                                                                                                                                                        | Owner    | Impact      | Likelihood | Mitigation/next step                                                                    | Status | Date       |
+| ---- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | -------- | ----------- | ---------- | --------------------------------------------------------------------------------------- | ------ | ---------- |
+| R-01 | Future private client repositories on a Free plan may lack enforceable rulesets. This template repository is public with an enforced ruleset. _(Pre-filled from project history.)_ | Operator | High        | Medium     | For private client repos, use documented manual gates where enforcement is unavailable. | Open   | 2026-12-20 |
+| R-02 | Superseded by R-03. _(Pre-filled from project history.)_                                                                                                                           | Platform | Medium      | Medium     | Refer to R-03.                                                                          | Merged | 2026-12-20 |
+| R-03 | Deferred major upgrades: eslint 10, pino 10, typescript 7 ignored in dependabot.yml; ESLint 9 is unsupported.                                                                      | Platform | Medium-high | Medium     | Create a dedicated upgrade issue with a typescript-eslint compatibility check.          | Open   | 2026-12-21 |
+
+## Decisions needed
+
+| Decision                                   | Options                                                                                                                                       | Recommendation                                | Needed by                            | Owner    |
+| ------------------------------------------ | --------------------------------------------------------------------------------------------------------------------------------------------- | --------------------------------------------- | ------------------------------------ | -------- |
+| Ruleset controls for private client repos. | Upgrade GitHub to Pro (about $4/month, unverified; confirm current price) \| accept hooks and CI as the only controls on private client repos | Pro before the first paid private client repo | Before the first private client repo | Operator |
 
 ## Assumptions
 

@@ -2,7 +2,7 @@
 
 ## Status
 
-Approved by operator 2026-12-19, pending final edit review.
+Implemented in PR #8; approved by operator 2026-12-19.
 
 ## Outcome
 
@@ -33,7 +33,7 @@ API clients and operators can identify which service and release is responding b
 
 The values above reflect the current `package.json` metadata and must not be duplicated as independent literals in the route. At startup, the service reads `package.json` once using `fs`, resolving its path from `import.meta.url`. This works from both `src/` during development and `dist/` after build. The route reports the metadata bundled with the service artifact. Do not use a JSON import or `npm_package_version`.
 
-`tsconfig.build.json` compiles `src/**/*.ts` into `dist/` and does not copy package metadata. The runtime image must therefore make the root `package.json` reachable from `dist/`. The current Dockerfile runtime stage copies `package.json` to `/app/package.json`, adjacent to `/app/dist`; this satisfies the planned path resolution. The Dockerfile is **UNVERIFIED locally** because Docker is unavailable; CI is the planned verifier. No Dockerfile change is currently identified as necessary.
+`tsconfig.build.json` compiles `src/**/*.ts` into `dist/` and does not copy package metadata. The runtime image must therefore make the root `package.json` reachable from `dist/`. The current Dockerfile runtime stage copies `package.json` to `/app/package.json`, adjacent to `/app/dist`; this satisfies the planned path resolution. CI `docker-build` verifies packaging and `GET /version` in the image (since PRs #1/#9). No Dockerfile change is currently identified as necessary.
 
 ## Decision
 
@@ -43,7 +43,7 @@ The route's service name and version come from a single startup read of the root
 
 - **Confirmed by operator:** The response shape is `{ "name", "version" }`.
 - **Confirmed by operator:** The endpoint is unauthenticated for this template.
-- **Unresolved:** None for the template specification. Docker runtime packaging remains locally unverified, as noted above.
+- **Unresolved:** None for the template specification.
 
 ## Acceptance criteria
 
@@ -62,7 +62,7 @@ The route's service name and version come from a single startup read of the root
 ## Risks
 
 - **Build-output path resolution:** `package.json` must resolve from both `src/` and `dist/`.
-- **Docker runtime packaging:** The Docker runtime stage must copy `package.json`. The Dockerfile remains **UNVERIFIED locally**; CI is the verifier.
+- **Docker runtime packaging:** CI `docker-build` verifies packaging and `GET /version` in the image (since PRs #1/#9).
 - **Version disclosure:** Version information can aid fingerprinting. This is accepted for the template; real deployments may restrict access.
 
 ## Test approach
