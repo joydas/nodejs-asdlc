@@ -1,6 +1,6 @@
 ---
 name: status-report
-description: Use when preparing a weekly delivery report from repo evidence plus operator-pasted gh PR, issue and milestone lists and metrics output; skip when those sources are unavailable or the request is a one-off code status question.
+description: Use for weekly delivery reports from repository evidence and operator-pasted GitHub and metrics output.
 ---
 
 # Prepare a weekly delivery report
@@ -14,10 +14,10 @@ description: Use when preparing a weekly delivery report from repo evidence plus
 ## Steps
 
 1. Read the repo inputs and use the operator-pasted outputs; do not depend on `docs/PROGRESS.md`.
-2. Use milestones as the schedule baseline. If there are no milestones, set Schedule to `Missing: no milestone baseline`; never rate absence of evidence Amber. Propose a RAG for scope, quality, and risk using `docs/status-report-template.md` criteria. Label each value `Proposed` and cite evidence in every RAG cell (issue/PR numbers, RAID IDs, spec file, milestone, and/or metric with its n).
-3. Use `Missing` only when relevant evidence is truly absent from both repo files and pasted output, and state exactly what is needed.
+2. Use milestones as the schedule baseline. Apply the evidence rule to all four dimensions: when evidence needed to rate a dimension is absent from both repo files and pasted output, set its value to `Missing: <what is needed>`; never propose Green, Amber, or Red without evidence. Any Proposed rating must cite supporting evidence present in the inputs (issue/PR numbers, RAID IDs, spec file, milestone, and/or metric with its n).
+3. Report a contradiction only when two sources make conflicting claims; absence of evidence is not a contradiction.
 4. Derive decisions needed from open RAID items and pending ADR follow-ups, naming the owner and impact if delayed. Phrase each as a choice with options and a recommendation, not `confirm X`.
-5. Summarize throughput, blockers, and changes since prior week by reading earlier files in `docs/status/` if they exist; if none exist, state `no prior report`. Do not carry stale repo text into the report: if a repo file contradicts pasted evidence, say so. Never state figures absent from repo files and pasted output. Carry `insufficient data` and `no incidents` wording through unchanged.
+5. Summarize throughput, blockers, and changes since prior week by reading earlier files in `docs/status/` if they exist; if none exist, state `no prior report`. Do not carry stale repo text into the report: if two sources make conflicting claims, say so; absence of evidence is not a contradiction. Never state figures absent from repo files and pasted output. Carry `insufficient data` and `no incidents` wording through unchanged.
 6. Paste the observed metrics output and output the report in chat; save it to `docs/status/YYYY-WW.md` only when the operator asks and the session can write files, using `docs/status-report-template.md`.
 
 ## Output
